@@ -1,0 +1,47 @@
+<pre><code><?php
+// common actions
+do_action();
+add_action();
+remove_action();
+remove_all_actions();
+has_action();
+did_action();
+current_action();
+// filters
+apply_filters();
+add_filter();
+remove_all_filters();
+has_filter();
+current_filter();
+// some usefull shortcut filters ( for instant use )
+__return_true(): true
+__return_false(): false
+__return_zero(): int
+__return_empty_array(): array
+__return_empty_string(): string
+__return_empty_string(): string
+// commonly used filter hooks
+add_filter('the_content', 'custom_function');
+add_filter('template_include', 'pdev_template_include');
+function pdev_template_include( $template ) {
+    if ( is_post_type_archive( 'movie' ) ) {
+        $template = locate_template( 'pdev-movie-archive.php' );
+    }
+    return $template;
+}
+
+/***
+ * CREATING CUSTOM HOOKS
+ */
+do_action();
+do_action_ref_array();
+apply_filters();
+apply_filters_ref_array();
+
+// variable hooks
+do_action( "save_post_{$post->post_type}", $post->ID, $post, true );
+
+// Hook Reference Lists
+https://developer.wordpress.org/apis/hooks/action-reference/
+https://developer.wordpress.org/apis/hooks/filter-reference/
+</code></pre>
